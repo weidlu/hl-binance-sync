@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+
+# 测试和开发
+*.db
+test_sync.db
+integration_test.db
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# 环境变量文件
+.env
+.env.local
+setup_env.sh
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+
+config.yaml
+config.test.yaml
+config.staging.yaml
+
+# macOS
+.DS_Store
+
+

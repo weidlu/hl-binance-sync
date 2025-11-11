@@ -1,0 +1,35 @@
+hyperliquid_addresses:
+  - address: 0xYourHyperliquidWallet
+    poll_interval: 3
+    enabled: true
+    copy:
+      mode: mirror            # mirror (default), ratio, or fixed
+      # reference_notional: 2000  # Required when mode=ratio: your capital base (USDC)
+      # ratio: 1.0            # Optional multiplier, e.g. 0.5 => half position vs source
+      # fixed_notional: 25    # Used when mode=fixed (USDC amount per order)
+    follow_open_positions: false  # true => mirror current open positions on startup
+binance:
+  spot:
+    api_key: YOUR_BINANCE_SPOT_API_KEY   # Spot or cross-margin API key
+    api_secret: YOUR_BINANCE_SPOT_SECRET # Spot or cross-margin API secret
+    # base_url: https://api.binance.com   # Optional override
+  futures:
+    api_key: YOUR_BINANCE_FUTURES_API_KEY   # Optional: dedicated USDⓈ-M futures key
+    api_secret: YOUR_BINANCE_FUTURES_SECRET # Optional: dedicated USDⓈ-M futures secret
+    # base_url: https://fapi.binance.com    # Optional override
+  use_testnet: true     # true => default to Binance Spot/Futures testnet endpoints
+  recv_window: 5000     # Binance recvWindow in ms
+risk:
+  max_notional: 50000
+  max_order_notional: 2000
+  allowed_symbols:
+    - BTC
+    - ETH
+websocket: true  # 默认优先通过 Hyperliquid WebSocket
+database:
+  host: localhost  # MySQL host
+  port: 3306       # MySQL port
+  user: hl_sync    # MySQL username
+  password: change_me  # MySQL password
+  name: hl_sync    # MySQL schema/database name
+  charset: utf8mb4 # MySQL character set

@@ -1,0 +1,37 @@
+#!/bin/bash
+# Binance Testnet 环境变量设置脚本示例
+# 
+# ⚠️ 重要：必须使用 source 而不是直接运行
+# 使用方法: 
+#   1. 复制此文件: cp setup_env.sh.example setup_env.sh
+#   2. 填入你的真实密钥: 编辑 setup_env.sh
+#   3. 加载环境变量: source setup_env.sh
+#
+# ⚠️ 安全提示: 
+#   - setup_env.sh 已在 .gitignore 中，不会被提交
+#   - 不要提交真实密钥到代码仓库
+#   - 定期轮换你的API密钥
+
+# Binance Spot Testnet API 密钥
+# 获取地址: https://testnet.binance.vision/
+export BINANCE_TESTNET_SPOT_API_KEY="YOUR_SPOT_API_KEY_HERE"
+export BINANCE_TESTNET_SPOT_API_SECRET="YOUR_SPOT_API_SECRET_HERE"
+
+# Binance Futures Testnet API 密钥（可选）
+# 获取地址: https://testnet.binancefuture.com/
+export BINANCE_TESTNET_FUTURES_API_KEY="YOUR_FUTURES_API_KEY_HERE"
+export BINANCE_TESTNET_FUTURES_API_SECRET="YOUR_FUTURES_API_SECRET_HERE"
+
+# MySQL 测试数据库配置
+export MYSQL_TEST_PASSWORD="YOUR_MYSQL_PASSWORD_HERE"
+export MYSQL_TEST_USER="YOUR_MYSQL_USERNAME_HERE"
+export MYSQL_TEST_HOST="YOUR_MYSQL_HOST_HERE"
+
+echo "✅ 环境变量已设置"
+echo ""
+echo "现在可以运行:"
+echo "  python -m hl_binance_sync.main config.test.yaml --log-level DEBUG"
+echo ""
+echo "或使用简便脚本:"
+echo "  ./run_integration_test.sh"
+
